@@ -58,7 +58,7 @@ header b{font-weight:600;letter-spacing:-.02em;margin-right:auto}header a:not(.b
 
 /* Workflow: huge rows on the left, one photo print per step on the right */
 #workflow{height:185vh}#workflow .view{perspective:1800px}
-.pile{position:absolute;z-index:2;right:calc(var(--g) + 12px);top:50%;width:min(41vw,76vh,660px);aspect-ratio:4/3;translate:0 -46%;transform-style:preserve-3d;pointer-events:none}
+.pile{position:absolute;z-index:2;right:calc(var(--g) + 12px);top:50%;width:min(41vw,76vh);aspect-ratio:4/3;translate:0 -46%;transform-style:preserve-3d;pointer-events:none}
 /* Each step is one solid print that lands on the pile, so only the top one is read. */
 .pile>div{position:absolute;inset:0;border:clamp(6px,.8vw,12px) solid #fff;border-radius:10px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--line),0 12px 30px #12173a22;will-change:transform}
 .pile img,.pile video{height:100%;object-fit:cover}
@@ -74,7 +74,7 @@ header b{font-weight:600;letter-spacing:-.02em;margin-right:auto}header a:not(.b
 
 /* Answer: every dot is 100 plays. The dots fill a frame, then become the reel that won. */
 #proof{height:240vh}#dots{position:absolute;inset:0;height:100%;pointer-events:none}
-#proof .view{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,70px);align-items:center;padding:76px var(--g) 24px}
+.fig p{font-size:clamp(14px,1.1vw,30px)}#proof .view{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,70px);align-items:center;padding:76px var(--g) 24px}
 #shot{width:min(54vw,104vh);aspect-ratio:4/3;padding:0;border:0;background:none;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}#shot video{height:100%;object-fit:cover;opacity:0}
 #proof strong{display:block;font-weight:600;font-size:clamp(66px,min(9vw,24vh),170px);line-height:.86;letter-spacing:-.07em;font-variant-numeric:tabular-nums;margin:0 0 14px -.04em}
 #proof .six{font-size:20px}.swap{display:grid;margin-top:clamp(20px,5vh,54px)}.swap>div{grid-area:1/1;transition:opacity .35s,translate .35s}.swap h2{font-size:clamp(30px,3.3vw,56px);line-height:1}.swap p{margin-top:14px;max-width:26em;color:var(--dim)}.swap>.off{opacity:0;translate:0 14px;visibility:hidden}
@@ -184,7 +184,7 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),soft=t=>t*t*(3-2*t),mix=(a,b,
 const run=(v,on)=>{if(on&&v.paused)v.play().catch(()=>{});else if(!on&&!v.paused)v.pause()};
 const tilt=[-3.5,2.5,-2,3.2,-2.8,1.2];let pos=0,front=0,mine=-1;
 function flow(){
- const W=innerWidth,H=$('view').offsetHeight,small=W<=800,cols=small?4:12,rows=N/cols,tw=(W-40)/cols-6,th=tw*.75,w=small?W*.88:Math.min(W*.4,H*.72,680),R=w*(small?2.05:2.3);
+ const W=innerWidth,H=$('view').offsetHeight,small=W<=800,cols=small?4:12,rows=N/cols,tw=(W-40)/cols-6,th=tw*.75,w=small?W*.88:Math.min(W*.4,H*.72),R=w*(small?2.05:2.3);
  $('world').style.setProperty('--w',w+'px');
  const form=clamp((pos+.02)/.1),spin=clamp((pos-.1)/.86)*(N-1),turn=Math.floor(spin)+soft(clamp((spin%1-.22)/.56)),live=$('stage').getBoundingClientRect().bottom>0;
  $('view').classList.toggle('ring',form===1);front=Math.round(turn);
