@@ -82,7 +82,7 @@ header b{font-weight:600;letter-spacing:-.02em;margin-right:auto}header a:not(.b
 #month{height:180vh}#month .view{perspective:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,3vw,60px);align-items:center;padding:76px var(--g) 24px}
 #month h2 b{display:block;font-size:clamp(110px,min(17vw,34vh),330px);font-weight:600;letter-spacing:-.075em;line-height:.8;margin-left:-.05em;font-variant-numeric:tabular-nums}#month h2 span{display:block;margin-top:.5em;font-size:clamp(32px,min(4vw,7.5vh),76px);letter-spacing:-.05em}
 #month p{max-width:26em;margin-top:clamp(14px,2.4vh,26px);font-size:clamp(17px,1.35vw,26px);line-height:1.42;color:var(--dim)}#month label{display:block;margin:clamp(18px,3.2vh,36px) 0 6px;font-size:clamp(17px,1.2vw,24px);font-weight:500}#need{width:min(100%,460px);height:44px;margin:0 0 12px;accent-color:var(--acc);cursor:pointer;display:block}
-#cal{height:min(78vh,100%);min-height:0}
+#cal{display:block;width:100%;height:78vh;min-width:0;min-height:0}
 
 /* Consulting: each card shows a problem. Turn it to see what gets set up. */
 #consult{overflow:clip;padding:clamp(70px,9vw,140px) var(--g)}#consult .top{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end;justify-content:space-between}#consult .top p{max-width:25em;font-size:clamp(17px,1.4vw,24px);line-height:1.42;color:var(--dim)}
@@ -351,7 +351,7 @@ const cal=$('cal'),cg=cal.getContext('2d');let calP=0;
 function month(p){calP=still?1:p;const N=+$('need').value,W=cal.clientWidth,H=cal.clientHeight,d=Math.min(devicePixelRatio,2),small=innerWidth<=800,C=small?5:6,R=30/C,css=getComputedStyle(document.documentElement),[acc,mid,line,dim]=['--acc','--mid','--line','--dim'].map(v=>css.getPropertyValue(v));
  if(cal.width!==Math.round(W*d)||cal.height!==Math.round(H*d)){cal.width=Math.round(W*d);cal.height=Math.round(H*d)}
  const lean=soft(clamp(calP/.45)),a=-.62*lean,e=.98*lean,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e),ch=1.2,u=Math.min(W/mix(C,C*ca+R*ch*-sa+.3,lean),H/mix(R*ch,(C*-sa+R*ch*ca)*ce+1.9*se,lean))*.97,x=clamp((calP-.08)/.74)*(N+6);
- cg.setTransform(d,0,0,d,W/2,H/2+u*.62*se);cg.clearRect(-W,-H*2,W*2,H*4);
+ cg.setTransform(d,0,0,d,d*W/2,d*(H/2+u*.62*se));cg.clearRect(-W,-H*2,W*2,H*4);
  const at=(X,Y,z)=>{const q=X-C/2,w=Y*ch-R*ch/2;return[(q*ca-w*sa)*u,((q*sa+w*ca)*ce-z*se)*u]},face=(pts,f)=>{cg.beginPath();pts.forEach((v,i)=>i?cg.lineTo(...v):cg.moveTo(...v));cg.closePath();cg.fillStyle=f;cg.fill()},m=.08,t=.19;
  const days=[];for(let i=0;i<30;i++)days.push([i%C,i/C|0,i]);days.sort((p,q)=>at(p[0]+.5,p[1]+.5,0)[1]-at(q[0]+.5,q[1]+.5,0)[1]);
  const q=(X,Y,z)=>[at(X+m,Y+m,z),at(X+1-m,Y+m,z),at(X+1-m,Y+1-m,z),at(X+m,Y+1-m,z)];
