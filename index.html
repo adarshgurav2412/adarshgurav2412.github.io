@@ -78,6 +78,12 @@ header b{font-weight:600;letter-spacing:-.02em;margin-right:auto}header a:not(.b
 #row{position:absolute;left:50%;top:57%;transform-style:preserve-3d;touch-action:pan-y;cursor:grab}#row button{position:absolute;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--line);will-change:transform}#row :is(video,img){height:100%;object-fit:cover}#row iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .4s}#row button.on{box-shadow:0 0 0 4px var(--acc)}
 #note{position:absolute;left:var(--g);right:var(--g);bottom:clamp(22px,4vh,44px);display:flex;gap:12px 28px;align-items:center;justify-content:center}#note h3{font-size:clamp(22px,2vw,36px)}#note p{font-size:clamp(17px,1.1vw,24px);color:var(--dim)}
 
+/* A month of videos: the calendar tilts on scroll and each day stacks up. */
+#month{height:180vh}#month .view{perspective:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,3vw,60px);align-items:center;padding:76px var(--g) 24px}
+#month h2 b{display:block;font-size:clamp(110px,min(17vw,34vh),330px);font-weight:600;letter-spacing:-.075em;line-height:.8;margin-left:-.05em;font-variant-numeric:tabular-nums}#month h2 span{display:block;margin-top:.5em;font-size:clamp(32px,min(4vw,7.5vh),76px);letter-spacing:-.05em}
+#month p{max-width:26em;margin-top:clamp(14px,2.4vh,26px);font-size:clamp(17px,1.35vw,26px);line-height:1.42;color:var(--dim)}#month label{display:block;margin:clamp(18px,3.2vh,36px) 0 6px;font-size:clamp(17px,1.2vw,24px);font-weight:500}#need{width:min(100%,460px);height:44px;margin:0 0 12px;accent-color:var(--acc);cursor:pointer;display:block}
+#cal{height:min(78vh,100%);min-height:0}
+
 /* Consulting: each card shows a problem. Turn it to see what gets set up. */
 #consult{overflow:clip;padding:clamp(70px,9vw,140px) var(--g)}#consult .top{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end;justify-content:space-between}#consult .top p{max-width:25em;font-size:clamp(17px,1.4vw,24px);line-height:1.42;color:var(--dim)}
 #fixes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:clamp(26px,4vw,56px) 0 24px;perspective:1600px}#fixes button{position:relative;height:clamp(190px,34vh,420px);padding:0;border:0;background:none;text-align:left;transform-style:preserve-3d;will-change:transform}
@@ -124,6 +130,7 @@ dialog video{aspect-ratio:var(--a,1.333);background:var(--text)}dialog div{displ
 @media(max-width:800px){
  header a:not(.btn,.menu){display:none}#top .low span{display:grid;grid-template-columns:1fr 1fr;width:100%}#top .low .btn{padding:0 12px;justify-content:center}
  #edit .top{display:block}#edit .top p{margin-top:8px;font-size:16px;line-height:1.35}#row{top:54%}#note{display:grid;justify-items:start;gap:12px}
+ #month .view{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:start;gap:8px;padding:84px var(--g) 16px}#month h2{display:flex;align-items:end;gap:12px}#month h2 b{flex:none;font-size:26vw}#month h2 span{margin:0 0 .1em;font-size:7vw;max-width:4em;line-height:1}#month p{font-size:16px}#month label{margin:12px 0 0}#need{margin:0 0 4px}#cal{height:100%}
  #fixes{grid-template-columns:1fr;gap:8px}#fixes button{height:138px}#fixes span{padding:16px;font-size:23px}#fixes small{font-size:14px}#grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}#shots .top p{font-size:16px;line-height:1.4}.chap{font-size:13.6vw}#shots .top .chap,#cap .chap{font-size:12vw}
  #strips{bottom:292px;top:78px}.strip span{padding:40px 12px 12px;font-size:15px}#top .low{flex-direction:column;align-items:flex-start;gap:16px}
  #giant{top:17vh;font-size:17.6vw}.now{flex-wrap:wrap;bottom:8vh}.now p{width:100%;margin:0 0 4px;text-align:center}
@@ -135,7 +142,7 @@ dialog video{aspect-ratio:var(--a,1.333);background:var(--text)}dialog div{displ
 @media(max-width:600px) and (max-height:740px){.pile{top:72px;width:32svh}.cut ol{font-size:12px}.age p{font-size:14px;line-height:1.25}#film h2 span{top:15%;font-size:17vw}#film h2 span:last-child{top:24%}.face{top:55%;width:31vh}#proof strong{font-size:19vw}.swap h2{font-size:25px}.swap p{font-size:15px}}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
- #ink,.now,#dots,#lens{display:none}#shot video{opacity:1}#giant{position:static}#stage,#workflow,#film,#proof,#contact,#edit,#camera{height:auto}#top{height:100svh}.view{height:auto;position:relative;overflow:visible;perspective:none}#top .view{height:100svh}
+ #ink,.now,#dots,#lens{display:none}#shot video{opacity:1}#giant{position:static}#stage,#workflow,#film,#proof,#contact,#edit,#camera,#month{height:auto}#month .view{padding-block:60px}#cal{height:60vh}#top{height:100svh}.view{height:auto;position:relative;overflow:visible;perspective:none}#top .view{height:100svh}
  #stage .view{padding:90px var(--g) 40px}#proof .view{padding-block:60px}
  .world{position:relative;left:0;top:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:30px}.card{position:static;width:100%}
  #film .view{height:100svh}#edit .view{padding:90px 0 60px}#edit .top{padding:0 var(--g)}#edit .top,#note,#shots,#cap{position:static}#row{position:static;display:flex;flex-wrap:wrap;gap:12px;padding:24px var(--g)}#row button{position:relative!important;inset:auto!important;transform:none!important}#note{display:none}#camera .view{display:flex;flex-direction:column}#sky{position:static;height:56vw}#cap{display:none}#shots{visibility:visible;padding:40px var(--g)}#grid{grid-template-rows:none;grid-auto-rows:26vw}#grid>div{display:none}
@@ -188,6 +195,11 @@ dialog video{aspect-ratio:var(--a,1.333);background:var(--text)}dialog div{displ
   <li><h3><button>Check</button></h3><p><span>Scripts check the timeline, then I watch every reel. One December run made 50 reels.</span></p></li>
  </ol></div>
 </div></section>
+
+<section id="month"><div class="view"><div><h2><b id="made">200+</b><span>videos a month</span></h2>
+ <p>Short videos, for one brand or for many. AI does the sorting and the first cut. I watch every one before it goes out.</p>
+ <label for="need">How many do you need? <span id="want"></span></label><input type="range" id="need" min="10" max="210" step="10" value="210"><a class="btn" id="askn">Ask</a></div>
+ <canvas id="cal" aria-hidden="true"></canvas></div></section>
 
 <section id="consult"><div class="top"><h2 class="chap">Consulting</h2><p>The same workflow, set up for your team. Turn the cards that sound like you.</p></div>
  <div id="fixes"></div><div id="plan"><p id="picked" aria-live="polite"></p><a class="btn" id="ask4" href="mailto:adarshgurav.work@gmail.com?subject=AI%20workflow%20consulting">Email me about consulting</a></div></section>
@@ -334,6 +346,20 @@ const watch=i=>work[i][4]?window.open(work[i][4],'_blank','noopener'):play(work[
 $('wb').onclick=()=>watch(mid);tiles.forEach((b,i)=>{b.onclick=()=>{if(rowDrag>4)return;i===mid||still?watch(i):goTile(i)};b.onfocus=()=>{if(!still&&b.matches(':focus-visible'))goTile(i)}});
 $('row').ondragstart=()=>false;$('row').onpointerdown=e=>{rowDrag=0;if(e.pointerType!=='mouse'||e.button)return;let x=e.clientX;const mv=m=>{const by=m.clientX-x;x=m.clientX;rowDrag+=Math.abs(by);scrollBy({top:-by*1.1,behavior:'instant'})},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
 
+// A month of videos: 30 days, up to 7 stacked on each. Scroll fills the month, the slider sets how many.
+const cal=$('cal'),cg=cal.getContext('2d');let calP=0;
+function month(p){calP=still?1:p;const N=+$('need').value,W=cal.clientWidth,H=cal.clientHeight,d=Math.min(devicePixelRatio,2),small=innerWidth<=800,C=small?5:6,R=30/C,css=getComputedStyle(document.documentElement),[acc,mid,line,dim]=['--acc','--mid','--line','--dim'].map(v=>css.getPropertyValue(v));
+ if(cal.width!==Math.round(W*d)||cal.height!==Math.round(H*d)){cal.width=Math.round(W*d);cal.height=Math.round(H*d)}
+ const lean=soft(clamp(calP/.45)),a=-.62*lean,e=.98*lean,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e),ch=1.2,u=Math.min(W/mix(C,C*ca+R*ch*-sa+.3,lean),H/mix(R*ch,(C*-sa+R*ch*ca)*ce+1.9*se,lean))*.97,x=clamp((calP-.08)/.74)*(N+6);
+ cg.setTransform(d,0,0,d,W/2,H/2+u*.62*se);cg.clearRect(-W,-H*2,W*2,H*4);
+ const at=(X,Y,z)=>{const q=X-C/2,w=Y*ch-R*ch/2;return[(q*ca-w*sa)*u,((q*sa+w*ca)*ce-z*se)*u]},face=(pts,f)=>{cg.beginPath();pts.forEach((v,i)=>i?cg.lineTo(...v):cg.moveTo(...v));cg.closePath();cg.fillStyle=f;cg.fill()},m=.08,t=.19;
+ const days=[];for(let i=0;i<30;i++)days.push([i%C,i/C|0,i]);days.sort((p,q)=>at(p[0]+.5,p[1]+.5,0)[1]-at(q[0]+.5,q[1]+.5,0)[1]);
+ const q=(X,Y,z)=>[at(X+m,Y+m,z),at(X+1-m,Y+m,z),at(X+1-m,Y+1-m,z),at(X+m,Y+1-m,z)];
+ for(const[X,Y,i]of days){const g=q(X,Y,0);face(g,line);const[o,ix,,iy]=g,l=1/(u*(1-2*m));cg.save();cg.transform((ix[0]-o[0])*l,(ix[1]-o[1])*l,(iy[0]-o[0])*l/ch,(iy[1]-o[1])*l/ch,...o);cg.fillStyle=dim;cg.font=`500 ${u*.26}px Geist,sans-serif`;cg.fillText(i+1,u*.1,u*.3);cg.restore();
+  for(let v=Math.ceil(i*N/30),k=0;v<(i+1)*N/30;v++,k++){const s=clamp((x-v)/6);if(!s)break;const z=k*t+(1-soft(s))*2.2,b=q(X,Y,z),c=q(X,Y,z+t*.72);cg.globalAlpha=clamp(s*2);for(let j=0;j<4;j++)face([b[j],b[(j+1)%4],c[(j+1)%4],c[j]],'#1220a8');face(c,k%2?mid:acc);cg.globalAlpha=1}}
+ const n=Math.round(clamp(x/(N+6))*N);$('made').textContent=n>200?'200+':n}
+$('need').oninput=()=>{const n=+$('need').value,t=n>200?'200+':n;$('want').textContent=t;$('askn').textContent=`Ask for ${t} a month`;$('askn').href='mailto:adarshgurav.work@gmail.com?subject='+encodeURIComponent(`${t} videos a month`)+'&body='+encodeURIComponent(`Hi Adarsh,\n\nWe need about ${t} videos a month.\nWhat they are for: \n`);month(calP)};$('need').oninput();
+
 // Consulting: turned cards go into the email.
 const fixes=[['We can’t find the right clip','AI logs every clip. You search in plain words.'],['The first cut is slow','AI builds the timeline in Premiere Pro. Your editor finishes it.'],['Nobody knows the AI tools','I train your team until they run it themselves.']];
 $('fixes').innerHTML=fixes.map(([a,b])=>`<button aria-pressed="false"><i><span>${a}<small>Turn</small></span><span>${b}<small>${a}</small></span></i></button>`).join('');const flips=[...$('fixes').children];
@@ -358,14 +384,14 @@ const wide=matchMedia('(min-width:901px) and (min-height:690px)'),ways=[...$('wa
 function fan(p){const top=$('ways').getBoundingClientRect().top,H=innerHeight;ways.forEach((e,i)=>{const t=soft(wide.matches?clamp((H*.9-top)/(H*.62)*1.5-i*.25+p*2):clamp((H*.98-top-e.offsetTop)/(H*.3)));e.style.transform=`rotate${innerWidth>900?'Y':'X'}(${(1-t)*(innerWidth>900?82:-50)}deg)`;e.style.opacity=clamp(t*3)});run(ways[1].querySelector('video'),top<H&&top>-H)}
 
 // One loop drives every section. It sleeps when nothing moves.
-const parts={top:blinds,stage:p=>{pos=p;flow()},film:ages,workflow:flowSteps,proof:pour,contact:fan,edit:wall,camera:pilot},P={};let raf=0,first=true;
+const parts={top:blinds,stage:p=>{pos=p;flow()},film:ages,workflow:flowSteps,proof:pour,contact:fan,edit:wall,camera:pilot,month},P={};let raf=0,first=true;
 const links=[...document.querySelectorAll('header a:not(.btn,.menu)')];
 const near=el=>{const r=el.getBoundingClientRect();return r.bottom>-80&&r.top<innerHeight+80};
 function draw(){raf=0;let more=false;
  for(const id in parts){const el=$(id),goal=prog(el);P[id]??=goal;const d=goal-P[id],on=near(el);P[id]=Math.abs(d)<.0003||!on?goal:P[id]+d*.14;if(P[id]!==goal)more=true;if(on||first&&id!=='camera')if(parts[id](P[id]))more=true;if(id==='top'){if(on)more=true;run(film0,on&&P[id]<.6)}}
  readOn();land();turnIn();links.forEach(a=>{const r=$(a.hash.slice(1)).getBoundingClientRect(),on=r.top<innerHeight*.5&&r.bottom>innerHeight*.5;if(on!==a.hasAttribute('aria-current'))a.toggleAttribute('aria-current',on)});first=false;if(more)raf=requestAnimationFrame(draw)}
 const kick=()=>{raf||=requestAnimationFrame(draw)};
-if(still){flowSteps(1);land();wall(0);document.fonts.ready.then(()=>{readTone();layStrips();blinds(0)});setAge(AGES-1)}
+if(still){flowSteps(1);land();wall(0);month(1);document.fonts.ready.then(()=>{readTone();layStrips();blinds(0)});setAge(AGES-1)}
 else{const fit=()=>{readTone();layStrips();layDots();first=true;kick()};addEventListener('scroll',kick,{passive:true});addEventListener('resize',fit);document.fonts.load('800 100px Geist').finally(fit);
  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerType==='touch'){mouse.x=e.clientX;mouse.y=e.clientY;if(near($('proof')))kick()}},{passive:true});document.documentElement.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999;kick()})}
 
