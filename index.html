@@ -74,7 +74,7 @@ header b{font-weight:600;letter-spacing:-.02em;margin-right:auto}header a:not(.b
 
 /* Video editor: a row of finished videos. Scrolling brings each one to the middle. */
 .chap{font-weight:600;font-size:clamp(50px,min(8.4vw,15vh),150px);letter-spacing:-.065em;line-height:.9}
-#edit{height:250vh}#edit .view{perspective:1500px}#edit .top{position:absolute;left:var(--g);right:var(--g);top:clamp(84px,11.5vh,120px);display:flex;gap:10px 40px;align-items:end;justify-content:space-between}#edit .top p{max-width:22em;font-size:clamp(17px,1.2vw,26px);line-height:1.42;color:var(--dim)}
+#edit{height:330vh}#edit .view{perspective:1500px}#edit .top{position:absolute;left:var(--g);right:var(--g);top:clamp(84px,11.5vh,120px);display:flex;gap:10px 40px;align-items:end;justify-content:space-between}#edit .top p{max-width:22em;font-size:clamp(17px,1.2vw,26px);line-height:1.42;color:var(--dim)}
 #row{position:absolute;left:50%;top:57%;transform-style:preserve-3d;touch-action:pan-y;cursor:grab}#row button{position:absolute;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--line);will-change:transform}#row :is(video,img){height:100%;object-fit:cover}#row iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .4s}#row button.on{box-shadow:0 0 0 4px var(--acc)}
 #note{position:absolute;left:var(--g);right:var(--g);bottom:clamp(22px,4vh,44px);display:flex;gap:12px 28px;align-items:center;justify-content:center}#note h3{font-size:clamp(22px,2vw,36px)}#note p{font-size:clamp(17px,1.1vw,24px);color:var(--dim)}
 
@@ -165,7 +165,7 @@ dialog video{aspect-ratio:var(--a,1.333);background:var(--text)}dialog div{displ
 </div></section>
 
 <section id="edit"><div class="view">
- <div class="top"><h2 class="chap">Video editor</h2><p>Events, interviews, YouTube and travel. TV commercials and brand films too, but most of those are confidential.</p></div>
+ <div class="top"><h2 class="chap">Video editor</h2><p>Explainers, events, property films, YouTube and vlogs. TV commercials and brand films too, but most of those are confidential.</p></div>
  <div id="row"></div>
  <div id="note"><div><h3 id="wt"></h3><p id="wd"></p></div><button class="btn" id="wb">Watch</button></div>
 </div></section>
@@ -214,9 +214,22 @@ dialog video{aspect-ratio:var(--a,1.333);background:var(--text)}dialog div{displ
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const reels=[['T20','A list that turns into a joke'],['T03','Labels at sunset'],['T29','Before, during, after'],['R18','Split screen'],['R13','One shot, two lines'],['T28','Texts to three people'],['T01','Labels on a river'],['T21','Employee of the month'],['T13','One quiet line'],['R15','Polaroid photo dump'],['T09','Ride with captions'],['T17','End of the day']],HIT=4;
 // Video editor row: file, width / height, title, what I did, YouTube link, second where its silent 10 second clip starts. Files named E have sound and a short silent preview.
-const work=[['E1',9/16,'Supercar track day','31 seconds, from sunset arrivals to drifting at night.'],['E2',9/16,'Club night','32-second aftermovie, cut around a DJ and live percussion.'],['E3',9/16,'Interview','80 seconds of one man talking, kept moving with b-roll, archive footage and captions.'],['Y1',16/9,'The untold story of Pune’s real estate','YouTube video on Nikhil Mawale’s channel.','https://www.youtube.com/watch?v=CeZhezgrclw',182],['E5',4/3,'The first flight of my life','Episode 2 of my own travel series.'],['V4',4/3,'Rafting the rapids','Travel reel, made with my AI workflow.'],['V2',4/3,'Still','Travel reel from Bir, made with my AI workflow.'],['V1',4/3,'Bir carnival','Travel reel, made with my AI workflow.'],['V3',4/3,'Mussoorie in fog','Travel reel, made with my AI workflow.']];
+const work=[['E1',9/16,'Supercar track day','31 seconds, from sunset arrivals to drifting at night.'],
+ ['E6',9/16,'A bank deal, explained','52 seconds of motion graphics and moving type.'],
+ ['E8',9/16,'Emergent product review','54 seconds. Every screen animated in After Effects.'],
+ ['Y1',16/9,'The untold story of Pune’s real estate','YouTube video on Nikhil Mawale’s channel.','https://www.youtube.com/watch?v=CeZhezgrclw',182],
+ ['E7',9/16,'Partner meet','73-second event reel with a host and animated project numbers.'],
+ ['B25',4/3,'25 years in 19 seconds','My birthday film. Over 20 picture changes, and my eyes never move.'],
+ ['Y5',9/16,'Before you start a franchise','53-second Short about Franchise India Expo 2025.','https://www.youtube.com/watch?v=p0JOGputxeA',4],
+ ['E3',9/16,'Interview','80 seconds of one man talking, kept moving with b-roll, archive footage and captions.'],
+ ['Y3',16/9,'One North, flat tour','10-minute property film on Nikhil Mawale’s channel.','https://www.youtube.com/watch?v=kobZg3Ja2BI',4],
+ ['E2',9/16,'Club night','32-second aftermovie, cut around a DJ and live percussion.'],
+ ['Y4',9/16,'24K Manor, the Short','52-second property Short.','https://www.youtube.com/watch?v=6VmTsbV6D1E',12],
+ ['Y2',16/9,'24K Manor, full tour','15-minute property film on Nikhil Mawale’s channel.','https://www.youtube.com/watch?v=w3-Mr03Sgx8',8],
+ ['E9',4/3,'Rafting in Rishikesh','100-second vlog from my own channel.'],
+ ['E5',4/3,'The first flight of my life','Episode 2 of my own travel series.']];
 const shots=[['C1','City from above'],['C3','Fish in a clear river'],['C2','Mustard field'],['C4','Forest path'],['C5','Sunset over the city']];
-const films=[...reels,['B25','25 years in 19 seconds'],...work.filter(w=>!w[4]).map(w=>[w[0],w[2],w[1]]),...shots.map(s=>[...s,16/9])],play=id=>open(films.findIndex(f=>f[0]===id));
+const films=[...reels,['B25','25 years in 19 seconds'],...work.filter(w=>!w[4]&&w[0]!=='B25').map(w=>[w[0],w[2],w[1]]),...shots.map(s=>[...s,16/9])],play=id=>open(films.findIndex(f=>f[0]===id));
 const vid=(f,x='')=>`<video src="reels/${f}.mp4" poster="reels/${f}.jpg" muted loop playsinline preload="none" ${x}></video>`;
 $('world').innerHTML=reels.map(([f,t],i)=>`<button class="card" data-i="${i}" aria-label="${t}">${vid(f)}</button>`).join('');
 const focus=[42,36,60,75,32,72,74,34,82,62,50,58]; // where the subject sits in each reel, so a narrow strip still shows it
@@ -309,12 +322,14 @@ const tiles=[...$('row').children];let mid=-1,rowDrag=0;
 function wall(p){const W=innerWidth,H=$('edit').querySelector('.view').offsetHeight,small=W<=800,h=H*(small?H<740?.34:.42:.48),u=clamp((p-.02)/.94)*(work.length-1),at=Math.floor(u)+soft(clamp((u%1-.25)/.5)),k=Math.min(work.length-2,Math.floor(at));
  let x=0;const mids=work.map(([,a],i)=>{const w=Math.min(h*a,W*(small?.82:.5)),b=tiles[i];b.style.width=w+'px';b.style.height=w/a+'px';b.style.left=-w/2+'px';b.style.top=-w/a/2+'px';const c=x+w/2;x+=w+(small?14:26);return c}),X=mix(mids[k],mids[k+1],at-k)+(small?0:W*.2*clamp(1-at)),live=near($('edit')),c=Math.round(at);
  tiles.forEach((b,i)=>{const d=clamp(i-at,-2,2);b.style.transform=`translate3d(${mids[i]-X}px,0,${-Math.abs(d)*150}px) rotateY(${d*-20}deg)`;b.style.zIndex=9-Math.round(Math.abs(i-at));if(b.firstChild.play)run(b.firstChild,live&&i===c);b.classList.toggle('on',i===c)});
- clip(c);if(c!==mid){mid=c;const [f,,t,d,l]=work[c];put($('wt'),t);put($('wd'),d);put($('wb'),l?'Watch on YouTube':f[0]==='E'?'Watch with sound':'Play it large')}}
-// YouTube tiles play their 10 seconds in YouTube's own player once they stop in the middle.
-let ytAt=-1,ytWait,ytLoop,yt=null;
-function clip(i){if(i===ytAt||still)return;ytAt=i;clearTimeout(ytWait);clearInterval(ytLoop);yt?.remove();yt=null;const [,,,,l,from]=work[i];if(!l)return;
- ytWait=setTimeout(()=>{yt=document.createElement('iframe');yt.allow='autoplay';yt.tabIndex=-1;yt.title='Silent clip';yt.src=`https://www.youtube-nocookie.com/embed/${new URL(l).searchParams.get('v')}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&enablejsapi=1&start=${from}`;
-  const f=yt;f.onload=()=>{setTimeout(()=>f.style.opacity=1,900);ytLoop=setInterval(()=>f.contentWindow?.postMessage(JSON.stringify({event:'command',func:'seekTo',args:[from,true]}),'*'),1e4)};tiles[i].append(f)},400)}
+ clip(c);if(c!==mid){mid=c;const [f,,t,d,l]=work[c];put($('wt'),t);put($('wd'),d);put($('wb'),l?'Watch on YouTube':'Watch with sound')}}
+// YouTube tiles play 10 seconds in YouTube's own player. It starts 4 seconds early behind the picture, so YouTube's title bar has faded when the clip shows.
+let ytAt=-1,ytWait,yt=null;
+function clip(i){if(i===ytAt||still)return;ytAt=i;clearTimeout(ytWait);yt?.remove();yt=null;const [,,,,l,from]=work[i];if(!l)return;
+ ytWait=setTimeout(()=>{const f=yt=document.createElement('iframe');f.allow='autoplay';f.tabIndex=-1;f.title='Silent clip';f.src=`https://www.youtube-nocookie.com/embed/${new URL(l).searchParams.get('v')}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&enablejsapi=1&start=${from-4}`;
+  f.onload=()=>f.contentWindow.postMessage('{"event":"listening"}','*');tiles[i].append(f)},400)}
+addEventListener('message',e=>{if(!yt||e.source!==yt.contentWindow)return;let t;try{t=JSON.parse(e.data).info?.currentTime}catch{}if(t===undefined)return;const from=work[ytAt][5];
+ yt.style.opacity=t>=from&&t<from+10?1:0;if(t>=from+10.5)yt.contentWindow.postMessage(JSON.stringify({event:'command',func:'seekTo',args:[from-4,true]}),'*')});
 const watch=i=>work[i][4]?window.open(work[i][4],'_blank','noopener'):play(work[i][0]),goTile=i=>jump($('edit'),.02+.94*i/(work.length-1));
 $('wb').onclick=()=>watch(mid);tiles.forEach((b,i)=>{b.onclick=()=>{if(rowDrag>4)return;i===mid||still?watch(i):goTile(i)};b.onfocus=()=>{if(!still&&b.matches(':focus-visible'))goTile(i)}});
 $('row').ondragstart=()=>false;$('row').onpointerdown=e=>{rowDrag=0;if(e.pointerType!=='mouse'||e.button)return;let x=e.clientX;const mv=m=>{const by=m.clientX-x;x=m.clientX;rowDrag+=Math.abs(by);scrollBy({top:-by*1.1,behavior:'instant'})},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
