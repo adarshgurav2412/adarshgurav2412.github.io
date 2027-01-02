@@ -128,11 +128,11 @@ dialog video{aspect-ratio:var(--a,1.333);background:var(--text)}dialog div{displ
 
 @media(max-width:900px){.ways{flex-direction:column;gap:38px}.ways .pic{height:46vw}}
 @media(max-width:800px){
- header a:not(.btn,.menu){display:none}#top .low span{display:grid;grid-template-columns:1fr 1fr;width:100%}#top .low .btn{padding:0 12px;justify-content:center}
+ header a:not(.btn,.menu){display:none}#top .low span{display:grid;grid-template-columns:1fr 1fr;width:100%}#top .low .btn{padding:0 12px;justify-content:center}#reel0{grid-column:1/-1}
  #edit .top{display:block}#edit .top p{margin-top:8px;font-size:16px;line-height:1.35}#row{top:54%}#note{display:grid;justify-items:start;gap:12px}
  #month .view{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:start;gap:8px;padding:84px var(--g) 16px}#month h2{display:flex;align-items:end;gap:12px}#month h2 b{flex:none;font-size:26vw}#month h2 span{margin:0 0 .1em;font-size:7vw;max-width:4em;line-height:1}#month p{font-size:16px}#month label{margin:12px 0 0}#need{margin:0 0 4px}#cal{height:100%}
  #fixes{grid-template-columns:1fr;gap:8px}#fixes button{height:138px}#fixes span{padding:16px;font-size:23px}#fixes small{font-size:14px}#grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}#shots .top p{font-size:16px;line-height:1.4}.chap{font-size:13.6vw}#shots .top .chap,#cap .chap{font-size:12vw}
- #strips{bottom:292px;top:78px}.strip span{padding:40px 12px 12px;font-size:15px}#top .low{flex-direction:column;align-items:flex-start;gap:16px}
+ #strips{bottom:350px;top:78px}.strip span{padding:40px 12px 12px;font-size:15px}#top .low{flex-direction:column;align-items:flex-start;gap:16px}
  #giant{top:17vh;font-size:17.6vw}.now{flex-wrap:wrap;bottom:8vh}.now p{width:100%;margin:0 0 4px;text-align:center}
  #film h2 span{top:17%;font-size:20vw}#film h2 span:first-child{right:auto;left:var(--g)}#film h2 span:last-child{left:auto;right:var(--g);top:27%}.face{top:49%;width:min(56vw,30vh)}.age{grid-template-columns:1fr auto;gap:8px 14px}.age>div{grid-column:1/-1}.age .btn#b25s{grid-column:1/-1}.age label{grid-column:1/-1}.age p{font-size:14.5px;line-height:1.35}
  .pile{left:50%;right:auto;top:13svh;width:min(88vw,54svh);translate:-50% 0}
@@ -154,7 +154,7 @@ dialog video{aspect-ratio:var(--a,1.333);background:var(--text)}dialog div{displ
 <main>
 <section id="top"><div class="view">
  <video id="film0" src="reels/hero.mp4" poster="reels/hero.jpg" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video><div id="strips"></div>
- <div class="low" id="low"><div><h1>I’m Adarsh, a video editor. I also shoot, and build the AI workflow behind it.</h1><p>Pune, India. Open to remote work.</p></div><span><a class="btn" href="#edit">Video editor</a><a class="btn quiet" href="#workflow">AI workflow</a><a class="btn quiet" href="#consult">Consulting</a><a class="btn quiet" href="#camera">Cinematographer</a></span></div>
+ <div class="low" id="low"><div><h1>I’m Adarsh, a video editor. I also shoot, and build the AI workflow behind it.</h1><p>Pune, India. Open to remote work.</p></div><span><button class="btn" id="reel0">Watch showreel</button><a class="btn quiet" href="#edit">Video editor</a><a class="btn quiet" href="#workflow">AI workflow</a><a class="btn quiet" href="#consult">Consulting</a><a class="btn quiet" href="#camera">Cinematographer</a></span></div>
  <div class="low" id="quiz"><h2>One of these reels got 522,423 plays.</h2></div>
 </div></section>
 
@@ -226,7 +226,8 @@ dialog video{aspect-ratio:var(--a,1.333);background:var(--text)}dialog div{displ
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const reels=[['T20','A list that turns into a joke'],['T03','Labels at sunset'],['T29','Before, during, after'],['R18','Split screen'],['R13','One shot, two lines'],['T28','Texts to three people'],['T01','Labels on a river'],['T21','Employee of the month'],['T13','One quiet line'],['R15','Polaroid photo dump'],['T09','Ride with captions'],['T17','End of the day']],HIT=4;
 // Video editor row: file, width / height, title, what I did, YouTube link, second where its silent 10 second clip starts. Files named E have sound and a short silent preview.
-const work=[['E1',9/16,'Supercar track day','31 seconds, from sunset arrivals to drifting at night.'],
+const work=[['E0',16/9,'Showreel 2027','34 seconds of my work: events, interviews, vlogs, reels and camera.'],
+ ['E1',9/16,'Supercar track day','31 seconds, from sunset arrivals to drifting at night.'],
  ['E6',9/16,'A bank deal, explained','52 seconds of motion graphics and moving type.'],
  ['E8',9/16,'Emergent product review','54 seconds. Every screen animated in After Effects.'],
  ['Y1',16/9,'The untold story of Pune’s real estate','YouTube video on Nikhil Mawale’s channel.','https://www.youtube.com/watch?v=CeZhezgrclw',182],
@@ -404,7 +405,7 @@ $('view').ondragstart=()=>false;
 cards.forEach((c,i)=>{c.onclick=()=>{if(dragged>4){dragged=0;return}open(i)};c.onfocus=()=>{if(!still&&c.matches(':focus-visible'))jump($('stage'),.1+.86*i/(N-1))}});
 const open=i=>{$('dlg').showModal();show(i)};
 $('mine').onclick=()=>{mine=front;flow()};$('shot').onclick=()=>open(HIT);$('nowb').onclick=()=>open(front);
-$('b25s').onclick=()=>play('B25');
+$('b25s').onclick=()=>play('B25');$('reel0').onclick=()=>play('E0');
 
 // The cursor writes the section's words, one letter every 30 px, turned along its path. Each letter stays put and fades.
 if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches){const cv=$('ink'),g=cv.getContext('2d'),LIFE=1700;let ink=[],lx,ly,n=0,words='',going=false;
